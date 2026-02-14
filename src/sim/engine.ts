@@ -92,14 +92,14 @@ export class ConversationEngine {
 
             if (!response.ok) {
                 const errorText = await response.text();
-                console.error(`API Error: ${response.status}`, errorText);
-                throw new Error(`API Error: ${response.status} - ${errorText}`);
+                console.warn(`API Error: ${response.status}`, errorText);
+                return this.mockOptions(role, index);
             }
 
             const data = await response.json();
             return data.options;
         } catch (e) {
-            console.error("AI Generation failed, falling back to mock", e);
+            console.warn("AI Generation failed, falling back to mock", e);
             return this.mockOptions(role, index);
         }
     }

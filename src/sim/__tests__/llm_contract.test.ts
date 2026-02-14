@@ -72,4 +72,62 @@ describe('GeminiService Contract', () => {
         await expect(service.generateOptions([], 'taxi', 'partner'))
             .rejects.toThrow("Failed to parse/validate Gemini response");
     });
+
+    it('should normalize fenced array output with alternate keys', async () => {
+        mockGenerate.mockResolvedValueOnce({
+            response: {
+                text: () => `\`\`\`json
+[
+  {
+    "darija": "Salam",
+    "translation": "Bonjour",
+    "literal": "Paix",
+    "tone": "friendly"
+  },
+  {
+    "text": "Labas?",
+    "clean": "Comment ca va ?"
+  }
+]
+\`\`\``
+            }
+        });
+
+        const service = new GeminiService('mock-key');
+        const options = await service.generateOptions([], 'taxi', 'partner');
+
+        expect(options).toHaveLength(2);
+        expect(options[0].darija_text).toBe("Salam");
+        expect(options[0].clean_fr).toBe("Bonjour");
+        expect(options[0].tone).toBe("neutral");
+        expect(options[1].literal_fr).toBe("Comment ca va ?");
+    });
+
+    it('should normalize nested option payloads', async () => {
+        mockGenerate.mockResolvedValueOnce({
+            response: {
+                text: () => JSON.stringify({
+                    data: {
+                        result: {
+                            options: [
+                                {
+                                    message: "Fin ghadi?",
+                                    fr: "Tu vas ou ?",
+                                    register: "polite"
+                                }
+                            ]
+                        }
+                    }
+                })
+            }
+        });
+
+        const service = new GeminiService('mock-key');
+        const options = await service.generateOptions([], 'taxi', 'user');
+
+        expect(options).toHaveLength(1);
+        expect(options[0].darija_text).toBe("Fin ghadi?");
+        expect(options[0].clean_fr).toBe("Tu vas ou ?");
+        expect(options[0].tone).toBe("polite");
+    });
 });

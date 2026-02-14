@@ -26,3 +26,9 @@
 *   [x] Removed Google font fetch dependency from app layout to make build deterministic in restricted environments.
 *   [x] Added missing `README.md`.
 *   [x] Added missing `docs/DECISIONS.md` referenced by startup protocol.
+
+## 2026-02-14 (Gemini Reliability Hardening)
+*   [x] Improved Gemini JSON extraction to handle fenced JSON, arrays, and nested wrappers.
+*   [x] Added normalization for alternate model field names (e.g. `darija`/`text`, `clean`/`translation`, `literal`).
+*   [x] Reduced client-side error severity on API failures to fallback cleanly without console error overlays.
+*   [x] Expanded LLM contract tests to protect variant response formats.

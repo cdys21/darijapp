@@ -11,4 +11,4 @@ This matrix tracks the granular capabilities of the application and their verifi
 | CAP-003 | Translation Toggle | Show/Hide Literal+Clean translations. | `src/components/__tests__/MessageBubble.test.tsx` | **DONE** |
 | CAP-004 | Audio Playback | Play TTS on click. | `src/__tests__/audio.test.tsx` | TODO |
 | CAP-005 | Turn Logic | Advance from Partner -> User -> Partner. | `src/sim/__tests__/engine.test.ts` | **DONE** |
-| CAP-006 | AI Generation | Fetch valid JSON from LLM. | `src/sim/__tests__/llm_contract.test.ts` | TODO |
+| CAP-006 | AI Generation | Fetch valid JSON from LLM. | `src/sim/__tests__/llm_contract.test.ts` | **DONE** |

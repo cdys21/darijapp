@@ -9,6 +9,7 @@
 | 2026-02-14 | Antigravity | Project Scaffolding & Walking Skeleton (CAP-000, CAP-005) | **DONE** |
 | 2026-02-14 | Antigravity | AI Integration (CAP-006) | **DONE** |
 | 2026-02-14 | HarborLens | Stability fixes (lint/build/docs startup path) (CAP-000) | **DONE** |
+| 2026-02-14 | HarborLens | Gemini reliability hardening (CAP-006, CAP-005) | **DONE** |
 
 ## Protocol
 1.  **Check:** Ensure no other agent has claimed your target scope.
